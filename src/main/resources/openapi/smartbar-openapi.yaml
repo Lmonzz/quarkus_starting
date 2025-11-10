@@ -1,0 +1,284 @@
+openapi: 3.1.0
+info:
+  title: Smartbar Backoffice API
+  description: Smartbar Backoffice API
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+
+paths:
+  /categories:
+    get:
+      summary: List categories
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+    post:
+      summary: Create category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryCreate"
+      responses:
+        "201":
+          $ref: "#/components/responses/Created"
+
+  /categories/{categoryId}:
+    parameters:
+      - name: categoryId
+        in: path
+        required: true
+        description: Category identifier
+        schema:
+          type: string
+    get:
+      summary: Get category by id
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      summary: Replace category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      summary: Delete category
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /articles:
+    get:
+      summary: List articles
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Article"
+    post:
+      summary: Create article
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ArticleCreate"
+      responses:
+        "201":
+          $ref: "#/components/responses/Created"
+
+  /articles/{articleId}:
+    parameters:
+      - name: articleId
+        in: path
+        required: true
+        description: Article identifier
+        schema:
+          type: string
+    get:
+      summary: Get article
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Article"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      summary: Replace article
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ArticleUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Article"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      summary: Delete article
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /tables:
+    get:
+      summary: List tables
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Table"
+    post:
+      summary: Create table
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TableCreate"
+      responses:
+        "201":
+          $ref: "#/components/responses/Created"
+
+  /tables/{tableId}:
+    parameters:
+      - name: tableId
+        in: path
+        required: true
+        description: Table identifier
+        schema:
+          type: string
+    get:
+      summary: Get table
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Table"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      summary: Replace table
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TableUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Table"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      summary: Delete table
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+components:
+  schemas:
+    Category:
+      type: object
+      properties:
+        id: { type: string, example: "cat_123" }
+        name: { type: string }
+        description: { type: string }
+      required: [id, name]
+    CategoryCreate:
+      type: object
+      properties:
+        name: { type: string }
+        description: { type: string }
+      required: [name]
+    CategoryUpdate:
+      allOf:
+        - $ref: "#/components/schemas/CategoryCreate"
+
+    Article:
+      type: object
+      properties:
+        id: { type: string, example: "art_123" }
+        name: { type: string }
+        price: { type: number }
+        description: { type: string }
+        picture: { type: string, format: uri }
+        categoryId: { type: string }
+      required: [id, name, price]
+    ArticleCreate:
+      type: object
+      properties:
+        name: { type: string }
+        price: { type: number }
+        description: { type: string }
+        picture: { type: string, format: uri }
+        categoryId: { type: string }
+      required: [name, price]
+    ArticleUpdate:
+      allOf:
+        - $ref: "#/components/schemas/ArticleCreate"
+
+    Table:
+      type: object
+      properties:
+        id: { type: string, example: "tbl_101" }
+        name: { type: string }
+        seatCount: { type: integer, minimum: 1 }
+        active: { type: string, enum: [available, occupied, reserved] }
+      required: [id, name, seatCount]
+    TableCreate:
+      type: object
+      properties:
+        name: { type: string }
+        seatCount: { type: integer, minimum: 1 }
+      required: [name, seatCount]
+    TableUpdate:
+      allOf:
+        - $ref: "#/components/schemas/TableCreate"
+
+  responses:
+    Created:
+      description: Created
+      headers:
+        Location:
+          description: URL of the newly created resource
+          schema:
+            type: string
+            format: uri
+    NotFound:
+      description: Resource not found

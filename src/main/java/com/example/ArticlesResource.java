@@ -1,0 +1,40 @@
+package com.example;
+
+import com.example.smartbar.api.ArticlesApi;
+import com.example.smartbar.model.Article;
+import com.example.smartbar.model.ArticleCreate;
+import com.example.smartbar.model.ArticleUpdate;
+import jakarta.ws.rs.core.Response;
+
+import java.net.URI;
+import java.util.List;
+
+public class ArticlesResource implements ArticlesApi {
+    private final Article article = new Article().name("Chardonnay");
+
+
+    @Override
+    public Response articlesArticleIdDelete(String articleId) {
+        return Response.ok().build();
+    }
+
+    @Override
+    public Response articlesArticleIdGet(String articleId) {
+        return Response.ok(article).build();
+    }
+
+    @Override
+    public Response articlesArticleIdPut(String articleId, ArticleUpdate articleUpdate) {
+        return Response.ok().build();
+    } 
+
+    @Override
+    public Response articlesGet() {
+        return Response.ok(List.of(article)).build();
+    }
+
+    @Override
+    public Response articlesPost(ArticleCreate articleCreate) {
+        return Response.created(URI.create("todo")).build();
+    }
+}
